@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Lab Hardware Reservation System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14213d;--mute:#5b6678;--line:#d5dbe3;--acc:#0f6e7c;--accT:#fff;--warn:#b86e00;--bad:#b3261e;--ok:#1f7a4d;--soft:#e2f0f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1522;--card:#17202f;--ink:#e8edf5;--mute:#9aa7bb;--line:#2b3649;--acc:#4cc2d3;--accT:#07222a;--warn:#f0b04a;--bad:#ff8a80;--ok:#6fd6a0;--soft:#183541}}
+:root[data-theme=dark]{--bg:#0e1522;--card:#17202f;--ink:#e8edf5;--mute:#9aa7bb;--line:#2b3649;--acc:#4cc2d3;--accT:#07222a;--warn:#f0b04a;--bad:#ff8a80;--ok:#6fd6a0;--soft:#183541}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+header{background:var(--ink);color:var(--bg);padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#050a12;color:#e8edf5}}
+header h1{font-size:19px;color:inherit}header small{opacity:.7;display:block;font-size:12px}
+.roles{display:flex;gap:6px}.roles button{background:transparent;color:inherit;border:1px solid #ffffff55;padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+.roles button[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+nav{display:flex;gap:2px;padding:0 20px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;color:var(--mute);font:500 15px "IBM Plex Sans",sans-serif;white-space:nowrap}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.item{border-left:5px solid var(--acc)}.item h3{font-size:16px}.meta{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--ink);margin-right:4px}
+.st-pending{background:#fbe7bf;color:#5c3a00}.st-approved{background:#cdeedd;color:#0d4a2b}.st-released{background:#cfe1fa;color:#12315c}.st-returned{background:#e1e4ea;color:#2b3340}.st-rejected{background:#f8d4d1;color:#6b110c}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}
+input,select,textarea,button.b{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.b{cursor:pointer;background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:500}button.b.alt{background:var(--card);color:var(--ink);border-color:var(--line)}button.b.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:3px}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}
+.msg{padding:10px 12px;border-radius:6px;margin-bottom:12px;background:var(--soft)}.msg.bad{background:#f8d4d1;color:#6b110c}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}.kpi b{font:700 28px "Bricolage Grotesque",sans-serif;display:block}
+.qr{width:150px;height:150px;background:#fff;padding:6px;border-radius:6px}.qr svg{width:100%;height:100%}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);max-width:420px}
+.pic{height:120px;border-radius:6px;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:10px}.pic svg{height:92px;width:92px}.pic.sm{width:64px;height:64px;margin:0}.pic.sm svg{height:48px;width:48px}
+h2{margin:0 0 12px;font-size:22px}.empty{color:var(--mute);padding:24px;text-align:center}
+html:root:not(.x){--bg:#f3f9f4;--card:#fff;--ink:#12301f;--mute:#4f6b5b;--line:#cfe3d5;--acc:#1b7f4b;--accT:#fff;--soft:#e6f4ea;--hd:#14673c;--warn:#8a5a00;--bad:#b3261e;--ok:#1b7f4b;color-scheme:light}
+html:root:not(.x) header{background:var(--hd);color:#fff}
+html:root:not(.x) .roles button[aria-pressed=true]{background:#fff;color:var(--hd)}
+.pic{overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.login{max-width:820px;margin:24px auto;display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.lh{background:var(--hd);color:#fff;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}.lh svg{width:56px;height:56px}.lh .ics{display:flex;gap:14px}
+.lf{padding:28px;color:var(--ink)}.lf label{margin-bottom:10px}.lf input{width:100%}.demo{display:grid;gap:6px;margin-top:14px}.demo button{text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 10px;cursor:pointer;font:inherit;color:var(--ink)}
+@media(max-width:700px){.login{grid-template-columns:1fr}}
+dialog label{margin-bottom:10px}dialog input,dialog select{width:100%}dialog h3{margin-bottom:10px}
+</style></head><body>
+<header><div><h1>Campus Lab Hardware Reservation System</h1><small>Davao del Norte State College · Institute of Computing · working prototype</small></div>
+<div class="roles" id="roles" role="group" aria-label="Sign in as"></div></header>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<script>
+const LABS=["IT","Science","Food Technology","Fisheries & Aquatic Sciences"];
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S;
+function seed(){return{eq:[
+{id:1,lab:LABS[0],cat:"Networking",name:"Managed switch (24-port)",qty:6,loc:"IT Rm 2",cond:"Good",ic:1},
+{id:2,lab:LABS[0],cat:"Computing",name:"Raspberry Pi 4 kit",qty:12,loc:"IT Rm 2",cond:"Good",ic:2},
+{id:3,lab:LABS[0],cat:"Display",name:"Portable projector",qty:3,loc:"IT Rm 1",cond:"Fair",ic:3},
+{id:4,lab:LABS[0],cat:"Measurement",name:"Digital multimeter",qty:10,loc:"IT Rm 3",cond:"Good",ic:13},
+{id:5,lab:LABS[1],cat:"Optics",name:"Compound microscope",qty:10,loc:"Sci Lab A",cond:"Good",ic:4},
+{id:6,lab:LABS[1],cat:"Measurement",name:"Digital analytical balance",qty:4,loc:"Sci Lab B",cond:"Good",ic:5},
+{id:7,lab:LABS[1],cat:"Processing",name:"Centrifuge",qty:3,loc:"Sci Lab B",cond:"Good",ic:17},
+{id:8,lab:LABS[1],cat:"Heating",name:"Hot plate stirrer",qty:5,loc:"Sci Lab B",cond:"Good",ic:16},
+{id:9,lab:LABS[2],cat:"Measurement",name:"Digital refractometer",qty:3,loc:"FT Lab",cond:"Good",ic:6},
+{id:10,lab:LABS[2],cat:"Measurement",name:"Handheld pH meter",qty:5,loc:"FT Lab",cond:"Good",ic:7},
+{id:11,lab:LABS[2],cat:"Processing",name:"Industrial blender",qty:3,loc:"FT Lab",cond:"Good",ic:21},
+{id:12,lab:LABS[2],cat:"Measurement",name:"Moisture analyzer",qty:2,loc:"FT Lab",cond:"Good",ic:5},
+{id:13,lab:LABS[3],cat:"Field gear",name:"Water quality multiprobe",qty:3,loc:"FAS Store",cond:"Good",ic:8},
+{id:14,lab:LABS[3],cat:"Field gear",name:"Plankton net",qty:6,loc:"FAS Store",cond:"Fair",ic:9},
+{id:15,lab:LABS[3],cat:"Culture",name:"Aquarium tank (60 L)",qty:6,loc:"FAS Rm 1",cond:"Good",ic:25},
+{id:16,lab:LABS[3],cat:"Field gear",name:"Secchi disk",qty:4,loc:"FAS Store",cond:"Good",ic:29}],
+res:[{id:1,eq:2,qty:4,from:day(-1),to:day(2),purpose:"Capstone IoT demo",who:"Student A",status:"released",code:"RSV-0001-K7Q2",note:""},
+{id:2,eq:5,qty:5,from:day(1),to:day(1),purpose:"Biology practical",who:"Student B",status:"pending",code:"",note:""}],
+audit:[{t:new Date().toISOString(),u:"System",a:"Prototype data loaded"}],role:"student",tab:"catalog",nid:3};}
+try{S=JSON.parse(localStorage.getItem("clhrs")||"null")}catch(e){}
+S=S||seed();S.accounts=(S.accounts||[]).filter(a=>a.role=="student");if((S.v||0)<3){const f=seed();S.eq=f.eq;S.res=f.res;S.nid=f.nid;S.v=3}if(S.user&&!["student","staff"].includes(S.role))S.user=null;
+const save=()=>{try{localStorage.setItem("clhrs",JSON.stringify(S))}catch(e){}};
+const NAMES={student:"Student A",faculty:"Faculty B",staff:"Staff (Lab Admin)"};
+const TABS={student:["catalog","reserve","mine"],staff:["catalog","requests","verify","reports","audit"]};
+const TL={catalog:"Equipment catalog",reserve:"New reservation",mine:"My reservations",requests:"Requests",verify:"Pickup & return",reports:"Reports",audit:"Audit trail",about:"Manuscript"};
+const log=a=>{S.audit.unshift({t:new Date().toISOString(),u:NAMES[S.role],a});save()};
+const eq=id=>S.eq.find(e=>e.id==id);
+const overlap=(a,b)=>a.from<=b.to&&b.from<=a.to;
+function reserved(id,from,to,skip){return S.res.filter(r=>r.eq==id&&r.id!=skip&&["approved","released"].includes(r.status)&&overlap(r,{from,to})).reduce((s,r)=>s+r.qty,0)}
+function free(id,from,to){return eq(id).qty-reserved(id,from,to)}
+const overdue=r=>r.status=="released"&&r.to<day(0);
+function render(){
+ if(S.user&&S.me)NAMES[S.role]=S.me;
+ if(!S.user){$("#roles").innerHTML="";$("#nav").innerHTML="";$("#main").innerHTML=LOGIN();return}
+ $("#roles").innerHTML=`<span style="align-self:center">${NAMES[S.role]} · ${USERS[S.role].label}</span><button id="lout">Log out</button>`;
+ if(!TABS[S.role].includes(S.tab))S.tab=TABS[S.role][0];
+ $("#nav").innerHTML=TABS[S.role].map(t=>`<button data-t="${t}" ${S.tab==t?'aria-current="true"':''}>${TL[t]}</button>`).join("");
+ $("#main").innerHTML=VIEWS[S.tab]();
+ document.querySelectorAll("[data-qr]").forEach(el=>{try{const q=qrcode(0,"M");q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){el.textContent=el.dataset.qr}});
+}
+const IC={1:'<rect x="6" y="22" width="52" height="20" rx="3"/><path d="M13 30h4v6h-4zM21 30h4v6h-4zM29 30h4v6h-4zM37 30h4v6h-4zM45 30h4v6h-4z"/><circle cx="53" cy="27" r="1"/>',2:'<rect x="8" y="14" width="48" height="36" rx="4"/><rect x="26" y="24" width="12" height="12"/><path d="M14 18v6M18 18v6M22 18v6M44 40h8v6h-8zM14 46h10"/>',3:'<rect x="6" y="22" width="52" height="24" rx="4"/><circle cx="22" cy="34" r="8"/><circle cx="22" cy="34" r="3"/><path d="M40 30h12M40 36h8M12 46v4M52 46v4"/>',4:'<path d="M24 8l8 6-6 12-8-6zM30 22c14 0 20 10 14 22"/><path d="M16 46h32M22 50h20M26 34l-6 4"/>',5:'<path d="M6 46h52v6H6zM12 46v-8h40v8"/><path d="M20 30h24M32 30v-8"/><rect x="24" y="40" width="16" height="4"/>',6:'<path d="M20 8h24l4 14-8 4v28H24V26l-8-4z"/><rect x="28" y="30" width="8" height="10"/><path d="M26 16h12"/>',7:'<rect x="22" y="6" width="20" height="28" rx="4"/><rect x="26" y="11" width="12" height="8"/><path d="M32 34v22M28 56h8"/>',8:'<rect x="24" y="6" width="16" height="34" rx="7"/><path d="M28 40v8M36 40v8M32 12v6"/><path d="M32 48c0 10-16 4-16 12"/>',9:'<ellipse cx="32" cy="12" rx="18" ry="5"/><path d="M14 12l12 40h12l12-40"/><path d="M26 52h12v6H26zM20 28l6 4M44 28l-6 4"/>',10:'<rect x="14" y="14" width="36" height="24" rx="2"/><path d="M8 44h48l-4 6H12z"/>',11:'<rect x="8" y="34" width="48" height="14" rx="3"/><path d="M18 34L14 14M46 34l4-20M32 34V10M16 41h2M24 41h2"/>',12:'<path d="M12 50l20-20M32 30l14-14 6 6-14 14z"/><path d="M10 54l4-4"/>',13:'<rect x="18" y="6" width="28" height="52" rx="5"/><rect x="23" y="12" width="18" height="10"/><circle cx="32" cy="38" r="7"/><path d="M26 50h12"/>',14:'<rect x="8" y="12" width="48" height="34" rx="3"/><path d="M14 32l8-8 8 10 8-14 10 8M24 54h16"/>',15:'<path d="M24 8h16M26 8v16L12 50a4 4 0 0 0 4 6h32a4 4 0 0 0 4-6L38 24V8"/><path d="M20 40h24"/>',16:'<rect x="8" y="34" width="48" height="16" rx="3"/><ellipse cx="32" cy="30" rx="18" ry="5"/><circle cx="48" cy="42" r="2"/>',17:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="4"/><path d="M32 14v8M32 42v8M14 32h8M42 32h8"/>',19:'<rect x="8" y="20" width="48" height="30" rx="4"/><circle cx="32" cy="35" r="9"/><path d="M22 20l3-6h14l3 6"/>',20:'<rect x="8" y="10" width="48" height="44" rx="4"/><rect x="14" y="18" width="36" height="26" rx="2"/><path d="M20 49h4M28 49h4"/>',21:'<path d="M20 10h24l-4 28H24z"/><rect x="22" y="38" width="20" height="16" rx="3"/><path d="M26 10v-4h12v4"/>',23:'<rect x="6" y="26" width="52" height="12" rx="2"/><path d="M14 26v6M22 26v4M30 26v6M38 26v4M46 26v6"/>',25:'<rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 28h48M22 38c4-4 10-4 14 0-4 4-10 4-14 0zM36 38l5-3v6z"/>',26:'<path d="M26 6h12v8l4 6v34H22V20l4-6z"/><path d="M22 34h20"/>',27:'<rect x="14" y="28" width="30" height="24" rx="4"/><path d="M44 36h10M14 40h-6M22 28v-8h12v8"/>',29:'<circle cx="32" cy="38" r="16"/><path d="M16 38h32M32 22v32M32 22V6"/>',30:'<rect x="20" y="8" width="24" height="44" rx="5"/><rect x="24" y="14" width="16" height="14"/><circle cx="32" cy="40" r="3"/>',31:'<path d="M32 8v20M32 28L16 56M32 28l16 28M32 28v28"/><rect x="26" y="6" width="12" height="6"/>',32:'<rect x="8" y="22" width="48" height="30" rx="3"/><path d="M24 22v-6h16v6M8 34h48M28 34v6h8v-6"/>'};
+const picOld=(id,c)=>`<div class="pic ${c||""}" role="img" aria-label="${esc(eq(id).name)}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${IC[eq(id).ic||id]||'<rect x="12" y="16" width="40" height="32" rx="4"/>'}</svg></div>`;
+const USERS={student:{role:"student",user:"student",pass:"student123",label:"Student",desc:"Request equipment for lab activities"},staff:{role:"staff",user:"labstaff",pass:"staff123",label:"Lab staff / administrator",desc:"Approve, release, receive and report"}};
+const ics=id=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${IC[id]}</svg>`;
+const shrink=(f,cb)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL("image/jpeg",.8))};im.src=u};
+const itemDlg=()=>dlg(`<h3>Add new item</h3><label>Item name<input id="in"></label><label>Laboratory<select id="il">${LABS.map(x=>`<option>${x}</option>`).join("")}</select></label><label>Category<input id="ic" placeholder="e.g. Measurement"></label><label>Quantity<input id="iq" type="number" min="1" value="1"></label><label>Storage location<input id="iloc"></label><label>Condition<select id="icd"><option>Good</option><option>Fair</option></select></label><label>Status<select id="is"><option value="now">Available now</option><option value="up">Upcoming (not yet arrived)</option></select></label><label>Expected arrival (for upcoming items)<input id="ie" type="date" value="${day(14)}"></label><label>Photo (optional)<input id="ip" type="file" accept="image/*"></label><div id="ierr"></div><p><button class="b" id="saveitem">Save item</button></p>`);
+let mode="login";const DEF={student:"Student A",faculty:"Faculty B",staff:"Staff (Lab Admin)"};
+const SIGNUP=()=>`<div class="login"><div class="lh"><div class="ics">${ics(4)}${ics(2)}${ics(8)}</div><h2 style="color:#fff;margin:0">Create your account</h2><p style="margin:0;opacity:.85">Students can sign up here. Lab staff accounts are created by a system administrator.</p></div><div class="lf"><h2>Create account</h2><label>Full name<input id="sn" autocomplete="name"></label><input id="sr" type="hidden" value="student"><label>Username<input id="su" autocomplete="username"></label><label>Password (at least 6 characters)<input id="sp" type="password" autocomplete="new-password"></label><label>Confirm password<input id="sc" type="password" autocomplete="new-password"></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-show="sp,sc" style="width:auto"> Show password</label><div id="semsg"></div><button class="b" id="sgo" style="width:100%">Create account</button><button class="b alt" id="tolog" style="width:100%;margin-top:8px">Back to log in</button></div></div>`;
+const LOGIN=()=>mode=="signup"?SIGNUP():LOGIN0();
+const LOGIN0=()=>`<div class="login"><div class="lh"><div class="ics">${ics(4)}${ics(2)}${ics(8)}</div><h2 style="color:#fff;margin:0">Reserve lab equipment in one place</h2><p style="margin:0;opacity:.85">IT, Science, Food Technology and Fisheries &amp; Aquatic Sciences laboratories of Davao del Norte State College.</p></div><div class="lf"><h2>Log in</h2>${msg}<label>Username<input id="lu" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" data-show="lp" style="width:auto"> Show password</label><button class="b" id="lgo" style="width:100%">Log in</button><button class="b alt" id="tosign" style="width:100%;margin-top:8px">Create an account</button><div class="demo"><div class="meta">Demo accounts. Select one to fill the form.</div>${Object.keys(USERS).map(k=>`<button data-fill="${k}"><b>${USERS[k].label}</b><br><span class="meta">${USERS[k].user} / ${USERS[k].pass} · ${USERS[k].desc}</span></button>`).join("")}</div></div></div>`;
+const pic0=(id,c)=>`<div class="pic ${c||""}" role="img" aria-label="${esc(eq(id).name)}"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${IC[eq(id).ic||id]||'<rect x="12" y="16" width="40" height="32" rx="4"/>'}</svg></div>`;
+const pic=(id,c)=>eq(id).img?`<div class="pic ${c||""}"><img src="${eq(id).img}" alt="${esc(eq(id).name)}" onerror="this.style.display='none'"></div>`:pic0(id,c);
+const badge=s=>`<span class="tag st-${s}">${s}</span>`;
+let filt={lab:"",q:""},msg="";
+const VIEWS={
+catalog(){const l=S.eq.filter(e=>(!filt.lab||e.lab==filt.lab)&&(e.name+e.cat).toLowerCase().includes(filt.q.toLowerCase()));
+ const t=day(0);
+ return `<h2>Equipment catalog</h2>${S.role=="staff"?'<p><button class="b" id="additem">+ Add new item</button></p>':""}<div class="row"><label>Laboratory<select id="fl"><option value="">All four laboratories</option>${LABS.map(x=>`<option ${filt.lab==x?"selected":""}>${x}</option>`).join("")}</select></label><label>Search<input id="fq" value="${esc(filt.q)}" placeholder="Item or category"></label></div>
+ <div class="grid">${l.map(e=>{const f=e.up?0:free(e.id,t,t);return `<div class="card item">${pic(e.id)}<h3>${esc(e.name)}</h3><div class="meta">${esc(e.lab)} · ${esc(e.cat)} · ${esc(e.loc)}</div><div class="bar"><i style="width:${f/e.qty*100}%"></i></div><div>${e.up?`<span class="tag st-pending">Upcoming · expected ${e.eta||"soon"}</span> ${e.qty} on order`:`${f} of ${e.qty} available today`} <span class="tag">${e.cond}</span></div>${S.role!="staff"?`${e.up?`<p class="meta">Not yet reservable</p>`:`<p><button class="b" data-reserve="${e.id}">Reserve</button></p>`}`:`<p><label style="display:inline-block;cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:500">Change photo<input type="file" accept="image/*" data-ph="${e.id}" hidden></label> <button class="b alt" data-link="${e.id}">Picture link</button></p>${e.up?`<p><button class="b" data-arr="${e.id}">Mark as arrived</button></p>`:""}`}</div>`}).join("")||'<div class="empty">No equipment matches. Clear the search or choose another laboratory.</div>'}</div>`},
+reserve(){const p=S.pre||S.eq[0].id;
+ return `<h2>New reservation</h2>${msg}<div class="card"><div class="row"><label>Equipment<select id="rq-eq">${S.eq.filter(e=>!e.up).map(e=>`<option value="${e.id}" ${e.id==p?"selected":""}>${esc(e.name)} (${esc(e.lab)})</option>`).join("")}</select></label>
+ <label>Quantity<input id="rq-q" type="number" min="1" value="1" style="width:80px"></label><label>Pickup date<input id="rq-f" type="date" value="${day(1)}"></label><label>Return date<input id="rq-t" type="date" value="${day(1)}"></label></div>
+ <label>Purpose<textarea id="rq-p" rows="2" placeholder="e.g. Network lab activity, 3rd year BSIT"></textarea></label><p id="avail" class="meta"></p><button class="b" id="submit">Submit request</button></div>`},
+mine(){const l=S.res.filter(r=>r.who==NAMES[S.role]);
+ return `<h2>My reservations</h2>${msg}${l.length?l.map(r=>`<div class="card" style="margin-bottom:12px;display:flex;gap:16px;flex-wrap:wrap">${pic(r.eq,"sm")}<div style="flex:1;min-width:200px"><h3>${esc(eq(r.eq).name)} × ${r.qty}</h3><div class="meta">${r.from} to ${r.to} · ${esc(r.purpose)}</div><p>${badge(r.status)}${overdue(r)?'<span class="tag" style="background:#f8d4d1;color:#6b110c">overdue</span>':""}</p>${r.note?`<div class="meta">Return note: ${esc(r.note)}</div>`:""}</div>${r.code&&r.status!="returned"?`<div><div class="qr" data-qr="${r.code}"></div><div class="meta" style="text-align:center">${r.code}</div></div>`:""}</div>`).join(""):'<div class="empty">No reservations yet. Pick equipment from the catalog to start.</div>'}`},
+requests(){const l=S.res.filter(r=>r.status=="pending");
+ return `<h2>Requests awaiting a decision</h2>${msg}${l.length?`<div class="tbl"><table><tr><th>Borrower</th><th>Item</th><th>Qty</th><th>Dates</th><th>Purpose</th><th>Conflict check</th><th></th></tr>${l.map(r=>{const f=free(r.eq,r.from,r.to);return `<tr><td>${esc(r.who)}</td><td>${esc(eq(r.eq).name)}</td><td>${r.qty}</td><td>${r.from} to ${r.to}</td><td>${esc(r.purpose)}</td><td>${f>=r.qty?`<span class="tag st-approved">${f} free</span>`:`<span class="tag st-rejected">Only ${f} free</span>`}</td><td><button class="b" data-ap="${r.id}">Approve</button> <button class="b alt" data-rj="${r.id}">Reject</button></td></tr>`}).join("")}</table></div>`:'<div class="empty">No pending requests.</div>'}`},
+verify(){return `<h2>Pickup &amp; return</h2>${msg}<div class="card"><div class="row"><label>Reservation code<input id="vc" placeholder="RSV-0001-K7Q2" style="min-width:230px"></label><button class="b" id="vgo">Verify code</button></div><p class="meta">Scan with a camera or scanner that types the code, or enter it by hand. Staff still inspect the equipment before release.</p></div>
+ <h3 style="margin:16px 0 8px">Codes issued</h3>${S.res.filter(r=>r.code&&r.status!="returned").map(r=>`<div class="meta">${r.code} · ${esc(r.who)} · ${esc(eq(r.eq).name)} ${badge(r.status)}</div>`).join("")||'<div class="meta">None yet.</div>'}`},
+reports(){const n=s=>S.res.filter(r=>r.status==s).length,od=S.res.filter(overdue);
+ return `<h2>Reports</h2><div class="kpi">${[["Pending",n("pending")],["Approved",n("approved")],["Borrowed now",n("released")],["Returned",n("returned")],["Overdue",od.length]].map(x=>`<div class="card"><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>
+ <h3>Inventory by laboratory</h3><div class="tbl"><table><tr><th>Laboratory</th><th>Item</th><th>Total</th><th>Out now</th><th>Condition</th></tr>${S.eq.map(e=>`<tr><td>${esc(e.lab)}</td><td>${esc(e.name)}</td><td>${e.qty}</td><td>${S.res.filter(r=>r.eq==e.id&&r.status=="released").reduce((s,r)=>s+r.qty,0)}</td><td>${e.cond}${e.up?" · upcoming":""}</td></tr>`).join("")}</table></div>
+ <h3 style="margin-top:18px">Borrowing history</h3><div class="tbl"><table><tr><th>Borrower</th><th>Item</th><th>Dates</th><th>Status</th><th>Return note</th></tr>${S.res.map(r=>`<tr><td>${esc(r.who)}</td><td>${esc(eq(r.eq).name)} × ${r.qty}</td><td>${r.from} to ${r.to}</td><td>${badge(r.status)}${overdue(r)?" overdue":""}</td><td>${esc(r.note||"")}</td></tr>`).join("")}</table></div>`},
+audit(){return `<h2>Audit trail</h2><div class="tbl"><table><tr><th>Time</th><th>User</th><th>Action</th></tr>${S.audit.map(a=>`<tr><td>${new Date(a.t).toLocaleString()}</td><td>${esc(a.u)}</td><td>${esc(a.a)}</td></tr>`).join("")}</table></div><p><button class="b alt" id="reset">Reset demo data</button></p>`},
+about(){return `<h2>From the manuscript</h2><div class="card"><p>This prototype follows the project manuscript by Parsan, Mendoza and Capuno (ITSPEC2 – Project Management). It centralizes reservation, approval, QR-verified release and return, and monitoring of reusable equipment for four laboratories.</p><p><b>Covered:</b> role-based views, catalog search, availability and conflict checks, approval with recorded decisions, unique QR codes, release and return with condition notes, overdue and inventory reports, audit trail.</p><p><b>Not covered by a prototype:</b> real login and encrypted passwords, notifications, configurable lab policies, backups. Data is stored only in this browser.</p></div>`}};
+function dlg(h){const d=$("#dlg");d.innerHTML=h+'<p><button class="b alt" id="cl">Close</button></p>';d.showModal();$("#cl").onclick=()=>d.close()}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.id=="additem")itemDlg();
+ else if(t.id=="saveitem"){const n=$("#in").value.trim(),q=+$("#iq").value,lc=$("#iloc").value.trim();
+  if(!n||!(q>0)||!lc){$("#ierr").innerHTML='<div class="msg bad">Enter an item name, a quantity of at least 1 and a storage location.</div>';return}
+  const up=$("#is").value=="up",f=$("#ip").files[0],lab=$("#il").value,cat=$("#ic").value.trim()||"General",cond=$("#icd").value,eta=$("#ie").value;
+  const add=img=>{const it={id:Math.max(...S.eq.map(x=>x.id))+1,lab,cat,name:n,qty:q,loc:lc,cond};if(up){it.up=true;it.eta=eta}if(img)it.img=img;S.eq.push(it);log(`Added ${up?"upcoming ":""}item ${n} × ${q}`);$("#dlg").close();render()};
+  f?shrink(f,add):add()}
+ else if(t.dataset.link){const it=eq(t.dataset.link);dlg(`<h3>Picture link</h3><p class="meta">${esc(it.name)}. Paste the web address of an image (.jpg, .png or .webp). Leave it empty to use the drawing.</p><label>Image URL<input id="pu" value="${esc(it.img&&it.img.startsWith("http")?it.img:"")}" placeholder="https://example.com/photo.jpg"></label><div id="perr"></div><p><button class="b" id="psave" data-id="${it.id}">Save</button></p>`)}
+ else if(t.id=="psave"){const it=eq(t.dataset.id),v=$("#pu").value.trim();if(v&&!/^https?:\/\//i.test(v)){$("#perr").innerHTML='<div class="msg bad">The link must start with http:// or https://</div>';return}
+  if(v)it.img=v;else delete it.img;log("Picture link updated for "+it.name);$("#dlg").close();render()}
+ else if(t.dataset.arr){const it=eq(t.dataset.arr);delete it.up;delete it.eta;log(`${it.name} marked as arrived`);render()}
+ else if(t.id=="tosign"){mode="signup";msg="";render()}
+ else if(t.id=="tolog"){mode="login";msg="";render()}
+ else if(t.id=="sgo"){const n=$("#sn").value.trim(),r="student",un=$("#su").value.trim().toLowerCase(),p=$("#sp").value,c=$("#sc").value,m=x=>{$("#semsg").innerHTML=`<div class="msg bad">${x}</div>`};
+  if(!n||!un)return m("Enter your full name and a username.");if(!/^[a-z0-9._-]{3,}$/.test(un))return m("Use at least 3 letters, numbers, dots, dashes or underscores for the username.");
+  if(p.length<6)return m("Choose a password with at least 6 characters.");if(p!=c)return m("The two passwords do not match.");
+  if(Object.values(USERS).concat(S.accounts).some(x=>x.user==un))return m("That username is taken. Choose another one.");
+  S.accounts.push({user:un,pass:p,role:r,name:n});S.audit.unshift({t:new Date().toISOString(),u:n,a:"Account created ("+r+")"});mode="login";msg='<div class="msg">Account created. Log in with your new username and password.</div>';render()}
+ else if(t.dataset.fill){const u=USERS[t.dataset.fill];$("#lu").value=u.user;$("#lp").value=u.pass}
+ else if(t.id=="lgo"){const u=[...Object.values(USERS),...S.accounts.filter(a=>a.role!="faculty")].find(x=>x.user==$("#lu").value.trim().toLowerCase()&&x.pass==$("#lp").value);if(!u){msg='<div class="msg bad">Username or password is incorrect. Use one of the demo accounts below.</div>';render();return}S.user=u.user;S.role=u.role;NAMES[u.role]=S.me=u.name||DEF[u.role];S.tab=TABS[u.role][0];msg="";log("Logged in");render()}
+ else if(t.id=="lout"){log("Logged out");S.user=null;msg="";render()}
+ else if(t.dataset.t){S.tab=t.dataset.t;msg="";render()}
+ else if(t.dataset.reserve){S.pre=+t.dataset.reserve;S.tab="reserve";render();upd()}
+ else if(t.id=="submit"){const id=+$("#rq-eq").value,q=+$("#rq-q").value,f=$("#rq-f").value,to=$("#rq-t").value,p=$("#rq-p").value.trim();
+  if(!q||!f||!to||to<f||!p){msg='<div class="msg bad">Enter a quantity, a return date on or after pickup, and a purpose.</div>';render();return}
+  if(free(id,f,to)<q){msg=`<div class="msg bad">Only ${Math.max(0,free(id,f,to))} available for those dates. Reduce the quantity or choose other dates.</div>`;render();return}
+  S.res.push({id:S.nid++,eq:id,qty:q,from:f,to,purpose:p,who:NAMES[S.role],status:"pending",code:"",note:""});log(`Reservation submitted for ${eq(id).name} × ${q}`);msg='<div class="msg">Request submitted. You will see the decision under My reservations.</div>';S.tab="mine";render()}
+ else if(t.dataset.ap){const r=S.res.find(x=>x.id==t.dataset.ap);if(free(r.eq,r.from,r.to)<r.qty){msg='<div class="msg bad">Cannot approve: it would overlap another approved reservation.</div>';render();return}
+  r.status="approved";r.code="RSV-"+String(r.id).padStart(4,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();log(`Approved #${r.id}, code ${r.code}`);msg=`<div class="msg">Approved. QR code ${r.code} issued.</div>`;render()}
+ else if(t.dataset.rj){const r=S.res.find(x=>x.id==t.dataset.rj);r.status="rejected";log(`Rejected #${r.id}`);msg="";render()}
+ else if(t.id=="vgo"){const c=$("#vc").value.trim().toUpperCase(),r=S.res.find(x=>x.code==c);
+  if(!r){msg='<div class="msg bad">No approved reservation matches that code. Check the code and try again.</div>';render();return}
+  msg="";render();$("#vc").value=c;
+  if(r.status=="approved")dlg(`<h3>Release equipment</h3><p>${esc(r.who)} · ${esc(eq(r.eq).name)} × ${r.qty}<br><span class="meta">${r.from} to ${r.to}</span></p><button class="b" id="rel">Confirm release</button>`),$("#rel").onclick=()=>{r.status="released";log(`Released #${r.id} (${r.code})`);$("#dlg").close();msg='<div class="msg">Release recorded.</div>';render()};
+  else if(r.status=="released")dlg(`<h3>Record return</h3><p>${esc(r.who)} · ${esc(eq(r.eq).name)} × ${r.qty}</p><label>Condition<select id="rc"><option>Good</option><option>Fair</option><option>Damaged</option><option>Missing components</option></select></label><label>Notes<input id="rn"></label><p><button class="b" id="ret">Confirm return</button></p>`),$("#ret").onclick=()=>{r.status="returned";const c=$("#rc").value;r.note=c+($("#rn").value?": "+$("#rn").value:"");eq(r.eq).cond=c=="Good"?eq(r.eq).cond:c;log(`Returned #${r.id}, condition ${c}`);$("#dlg").close();msg='<div class="msg">Return recorded and availability updated.</div>';render()};
+  else dlg(`<h3>Code not usable</h3><p>This reservation is ${r.status}.</p>`)}
+ else if(t.id=="reset"){S=seed();save();render()}
+ save()});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id=="fq"){filt.q=t.value;const p=t.selectionStart;render();const n=$("#fq");n.focus();n.setSelectionRange(p,p)}
+ else if(t.id=="fl"){filt.lab=t.value;render()}
+ else if(t.closest&&t.closest("#main")&&t.id&&t.id.startsWith("rq-"))upd()});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"&&e.target.closest(".lf"))($("#lgo")||$("#sgo")).click()});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.ph||!t.files[0])return;const im=new Image(),u=URL.createObjectURL(t.files[0]);im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);eq(t.dataset.ph).img=c.toDataURL("image/jpeg",.8);log("Updated photo for "+eq(t.dataset.ph).name);URL.revokeObjectURL(u);render()};im.src=u});
+document.addEventListener("change",e=>{const s=e.target.dataset&&e.target.dataset.show;if(s)s.split(",").forEach(i=>{const n=$("#"+i);if(n)n.type=e.target.checked?"text":"password"})});
+function upd(){const a=$("#avail");if(!a)return;const id=+$("#rq-eq").value,f=$("#rq-f").value,t=$("#rq-t").value;if(f&&t&&t>=f){const n=free(id,f,t);a.textContent=`${n} of ${eq(id).qty} available for these dates.`}else a.textContent=""}
+render();
+</script></body></html>
